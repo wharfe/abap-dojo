@@ -1237,5 +1237,13 @@
   "gate3/ref_to_prefixed_variable": {
     "key": "unknown_types",
     "missingNamespace": "local"
+  },
+  "gate3/super_base_parse_error": {
+    "key": "parser_error"
+  },
+  "gate3/super_base_super_missing": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
   }
 }

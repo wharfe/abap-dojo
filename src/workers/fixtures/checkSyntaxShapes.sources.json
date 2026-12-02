@@ -299,5 +299,7 @@
   "gate3/call_method_typo": "REPORT ztest.\nCLASS lcl DEFINITION.\n  PUBLIC SECTION.\n    METHODS run.\nENDCLASS.\nCLASS lcl IMPLEMENTATION.\n  METHOD run.\n  ENDMETHOD.\nENDCLASS.\nSTART-OF-SELECTION.\n  DATA(lo) = NEW lcl( ).\n  lo->rnu( ).\n",
   "gate3/static_call_bare_lcl": "REPORT ztest.\nlcl=>run( ).\n",
   "gate3/super_defined_after": "REPORT ztest.\nCLASS child DEFINITION INHERITING FROM base.\n  PUBLIC SECTION.\nENDCLASS.\nCLASS child IMPLEMENTATION.\nENDCLASS.\nCLASS base DEFINITION.\n  PUBLIC SECTION.\nENDCLASS.\nCLASS base IMPLEMENTATION.\nENDCLASS.\n",
-  "gate3/ref_to_prefixed_variable": "REPORT ztest.\nDATA lv_x TYPE i.\nDATA lo TYPE REF TO lv_x.\n"
+  "gate3/ref_to_prefixed_variable": "REPORT ztest.\nDATA lv_x TYPE i.\nDATA lo TYPE REF TO lv_x.\n",
+  "gate3/super_base_parse_error": "REPORT ztest.\nCLASS lcl_base DEFINITION.\n  PUBLIC SECTION.\n    METHODS run\nENDCLASS.\nCLASS lcl_base IMPLEMENTATION.\nENDCLASS.\nCLASS lcl_child DEFINITION INHERITING FROM lcl_base.\n  PUBLIC SECTION.\n    METHODS go.\nENDCLASS.\nCLASS lcl_child IMPLEMENTATION.\n  METHOD go.\n  ENDMETHOD.\nENDCLASS.\n",
+  "gate3/super_base_super_missing": "REPORT ztest.\nCLASS lcl_base DEFINITION INHERITING FROM cl_nope.\n  PUBLIC SECTION.\nENDCLASS.\nCLASS lcl_base IMPLEMENTATION.\nENDCLASS.\nCLASS lcl_child DEFINITION INHERITING FROM lcl_base.\n  PUBLIC SECTION.\n    METHODS go.\nENDCLASS.\nCLASS lcl_child IMPLEMENTATION.\n  METHOD go.\n  ENDMETHOD.\nENDCLASS.\n"
 }

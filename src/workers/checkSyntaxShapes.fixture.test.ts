@@ -10,7 +10,7 @@ import sources from "./fixtures/checkSyntaxShapes.sources.json";
 /**
  * What `check_kind` / `missing_namespace` report for real programs (#56).
  *
- * The 301 programs are the probes written while designing the classifier
+ * The 303 programs are the probes written while designing the classifier
  * (2026-12-02): LLM-typical mistakes, plus adversarial shapes found in three
  * rounds of plan review and the code review (`gate3/`). The classifier matches abaplint's sentences, so the
  * thing most likely to move under us is abaplint's wording on a core bump —
@@ -116,6 +116,12 @@ const PINNED: Record<string, Verdict> = {
   "adv/type_var_unpref": { key: UT, missingNamespace: "sap" },
   // KNOWN LIMIT: the same with a prefixed variable is `local`.
   "gate3/ref_to_prefixed_variable": { key: UT, missingNamespace: "local" },
+  // `Super class "x" not found or contains errors` reads as if a broken
+  // superclass could land here too. Probed: a broken local superclass
+  // reports its own error first, and one whose OWN superclass is missing
+  // names that missing class — so missing_object stays right.
+  "gate3/super_base_parse_error": { key: "parser_error" },
+  "gate3/super_base_super_missing": { key: CS, checkKind: "missing_object", missingNamespace: "sap" },
   // KNOWN LIMIT: an unprefixed local superclass defined after its child.
   "gate3/super_defined_after": { key: CS, checkKind: "missing_object", missingNamespace: "sap" },
   // KNOWN LIMIT: a type-group constant open-abap lacks reads as undeclared.

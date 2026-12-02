@@ -501,7 +501,7 @@ broke" from "the whole program did".
 |---|---|---|
 | `parser_error` | abaplint does not recognise the syntax | support more syntax |
 | `check_syntax` | parsed, then the semantic pass rejected it — **anything** from a missing DB table to a type mismatch | not decidable from this key alone — read `check_kind` / `missing_namespace` (section below) |
-| `unknown_types` | a type we do not have. **`STRING_TABLE` is one** | carry more standard artifacts |
+| `unknown_types` | a type we do not have. **`STRING_TABLE` is one** — but also a variable written where a type belongs | carry more standard artifacts, once `missing_namespace` (section below) says which kind is missing |
 | `implement_methods` | structural, e.g. a `CLASS` with no implementation | genuinely the user's bug |
 | `structure` | the block structure did not match: `Expected <statement>` (a block never closed, a statement its block does not allow, or a `"` that commented out the closer) or `Unexpected <statement>` (a stray `ENDIF`, a `WHEN` outside `CASE`) | **not decidable yet** — the split is unmeasured (#72 option B) |
 
