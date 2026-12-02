@@ -1,0 +1,1249 @@
+{
+  "adv/arrow_inst_lo": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "adv/arrow_inst_unpref": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "adv/arrow_inst_obj": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "adv/arrow_attr_unpref": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "adv/arrow_attr_lo": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "adv/arrow_assign_unpref": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "adv/arrow_call_method": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "adv/arrow_me": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv/arrow_struct": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "adv/arrow_struct_unpref": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "adv/static_typo": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv/tgt_like_missing": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv/tgt_like_missing_unpref": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv/tgt_type_comp_missing": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv/tgt_ref_to_local_typo": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv/tgt_ref_to_ty": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv/tgt_type_var": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv/icon": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "adv/col": null,
+  "adv/col_neg": null,
+  "adv/text_sym": null,
+  "adv/screen_loop": null,
+  "adv/sscr": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "adv/syst_uname": null,
+  "adv/cntl": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "adv/gc_const_sap": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "adv/abap_char": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "adv/type_var_unpref": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "adv/type_var_lv": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "adv/type_table_of_var": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "adv/type_table_of_var_ls": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "adv/type_ref_var": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "adv/type_line_of_var": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "adv/type_struct_field_var": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "adv/type_struct_field_var2": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "adv/type_tabfield_typo": {
+    "key": "unknown_types"
+  },
+  "adv/like_ref_missing": null,
+  "adv/type_obj_arrow": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "adv/type_cls_comp_typo": {
+    "key": "unknown_types"
+  },
+  "adv/new_dtel": null,
+  "adv/sel_itab_unpref": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "adv/sel_itab_result": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "adv/super_unpref_later": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "adv/super_final": null,
+  "adv/super_typo_existing": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "adv/catch_local_typo": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "adv/raise_var": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "adv/ms_instance_missing": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv/ms_static_missing": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv/dref_comp": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "adv/meth_def_cls": {
+    "key": "check_syntax",
+    "checkKind": "interface_method",
+    "missingNamespace": "customer"
+  },
+  "adv/findtop_class": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "adv/scope_ref": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv/co_type_var": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "adv/co_type_lcl_typo": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "adv/new_var": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "adv/new_local_typo": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "adv/when_type_local_typo": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "adv2/hash_like_missing": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv2/hash_type_var": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv2/hash_comp_missing": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv2/hash_ref_local_typo": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv2/hash_inline": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv2/hash_undecl_target": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "adv2/tgt_type_cls_noref": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv2/tgt_ref_intf_missing": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv2/tgt_undecl": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "adv2/tgt_type_ref_to_var": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv2/hash_ref_to_var": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv3/type_cls_noref_unpref": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "adv3/type_cls_noref_lcl": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "adv3/type_tab_of_cls": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "adv3/me_attr": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv4/super_base_err1": {
+    "key": "unknown_types",
+    "missingNamespace": "customer"
+  },
+  "adv4/super_base_err2": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "adv4/super_base_err3": {
+    "key": "implement_methods"
+  },
+  "adv4/super_base_err4": null,
+  "adv5/new_cls_comp_typo": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv5/new_z_comp": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "adv5/value_cls_comp_typo": {
+    "key": "unknown_types"
+  },
+  "g1/undecl_target": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "g1/undecl_target2": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "g1/select_into_undecl": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "g1/value_strtab": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "g1/value_ztab": {
+    "key": "unknown_types",
+    "missingNamespace": "customer"
+  },
+  "g1/cast_missing": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "g1/new_typed_missing": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "g1/lcl_new": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "g1/lcl_static": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "g1/lcl_typo": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "g1/types_strtab": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "g1/struct_comp": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "g1/method_param": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "g1/method_ret": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "g1/attr_type": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "g1/inherit": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "g1/inherit_z": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "customer"
+  },
+  "g1/raising_cx": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "g1/catch_cx": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "g1/sy_field": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "g1/const_attr": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "g1/const_attr2": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "g1/static_meth_existing": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "g1/abap_true_attr": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "g1/fs_undecl": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "g1/fs_target": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "g1/form_missing": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "g1/fm_call": null,
+  "g1/include_type": {
+    "key": "unknown_types",
+    "missingNamespace": "customer"
+  },
+  "g1/table_type_ddic": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "g1/data_elem": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "g1/like_missing": {
+    "key": "unknown_types"
+  },
+  "g1/type_ref_data": {
+    "key": "unknown_types",
+    "missingNamespace": "customer"
+  },
+  "g1/class_impl_no_def": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "g1/intf_missing_m": {
+    "key": "check_syntax",
+    "checkKind": "interface_method",
+    "missingNamespace": "local"
+  },
+  "g1/intf_z": {
+    "key": "check_syntax",
+    "checkKind": "interface_method",
+    "missingNamespace": "customer"
+  },
+  "g1/lcl_type_ref": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "g1/new_lower_with_spaces": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "g1/method_on_obj_attr": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "g1/static_method_lcl_missing": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "g1/attr_on_class": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "g1/when_type": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "g1/db_join": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "g1/db_field_t000": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "g1/write_cl_out": {
+    "key": "check_syntax",
+    "checkKind": "interface_method",
+    "missingNamespace": "sap"
+  },
+  "g1/exc_raise": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "g1/exc_raise_new": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "g2/lcl_before_def": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "g2/lcl_before_def_static": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "g2/lcl_typeref_before": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "g2/cx_static": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "g2/demo_out": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "g2/catch_zero": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "g2/lif_missing": {
+    "key": "check_syntax",
+    "checkKind": "interface_method",
+    "missingNamespace": "local"
+  },
+  "g2/xco": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "g2/abap_true_var": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "g3/new_ty_typo": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "g3/select_itab": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "g3/select_itab_at": null,
+  "g3/ui2_json": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "namespaced"
+  },
+  "g3/value_ty_typo": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "g3/conv_ty": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "p56/std_new": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "p56/std_salv": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "p56/std_salv_inline": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "p56/std_callmethod": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "p56/std_typeref": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "p56/std_createobj": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "p56/z_new": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "customer"
+  },
+  "p56/z_static": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "customer"
+  },
+  "p56/z_typeref": {
+    "key": "unknown_types",
+    "missingNamespace": "customer"
+  },
+  "p56/y_new": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "customer"
+  },
+  "p56/ns_new": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "namespaced"
+  },
+  "p56/ns_typeref": {
+    "key": "unknown_types",
+    "missingNamespace": "namespaced"
+  },
+  "p56/db_mara": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "p56/db_z": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "customer"
+  },
+  "p56/db_ns": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "namespaced"
+  },
+  "p56/fm_bapi": null,
+  "p56/fm_z": null,
+  "p56/ty_strtab": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "p56/ty_bapiret": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "p56/ty_z": {
+    "key": "unknown_types",
+    "missingNamespace": "customer"
+  },
+  "p56/ty_mara": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "p56/intf_classrun": {
+    "key": "check_syntax",
+    "checkKind": "interface_method",
+    "missingNamespace": "sap"
+  },
+  "p56/undecl_var": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "p56/undecl_attr": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "p56/undecl_method": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "p56/undecl_method_impl": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "p56/sort_unstruct": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "p56/into_nontable": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "p56/incompat_assign": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "p56/field_not_in_struct": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "p56/concat_int": null,
+  "p56/loop_nontable": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "r2a/cloud_console": {
+    "key": "check_syntax",
+    "checkKind": "interface_method",
+    "missingNamespace": "sap"
+  },
+  "r2a/cloud_ctx_date": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/cloud_xco": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/exc_local_def": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/exc_dynamic": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/exc_cx_root_catch": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/exc_zerodivide": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/exc_raise_new_local": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "r2a/exc_raise_type_z": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "customer"
+  },
+  "r2a/sel_join": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/sel_single_where": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "customer"
+  },
+  "r2a/sel_into_undecl": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/sel_vbak": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/ins_ztab": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "customer"
+  },
+  "r2a/alv_salv_try": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/alv_grid": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "r2a/alv_slis": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "r2a/alv_fm": null,
+  "r2a/tmpl_undecl": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "r2a/tmpl_crlf": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/chain_regex": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/chain_conv": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/chain_local_missing": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "r2a/static_attr_missing": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "r2a/static_method_missing": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "r2a/inst_me_attr": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "r2a/inst_obj_attr": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "r2a/use_before_def": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "r2a/use_before_def_unprefixed": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/reduce_undecl": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "r2a/reduce_comp": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "r2a/value_hash_undecl_type": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "r2a/value_tty": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "r2a/value_strtab": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "r2a/for_in": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "r2a/cls_types_missing": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "r2a/cls_type_ref_member": {
+    "key": "unknown_types"
+  },
+  "r2a/cls_type_sap_member": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "r2a/cls_type_z_member": {
+    "key": "unknown_types",
+    "missingNamespace": "customer"
+  },
+  "r2a/intf_type_sap_member": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "r2a/intf_local_extra": {
+    "key": "check_syntax",
+    "checkKind": "interface_method",
+    "missingNamespace": "local"
+  },
+  "r2a/intf_unprefixed": {
+    "key": "check_syntax",
+    "checkKind": "interface_method",
+    "missingNamespace": "sap"
+  },
+  "r2a/intf_ref_sap": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "r2a/intf_z_impl": {
+    "key": "check_syntax",
+    "checkKind": "interface_method",
+    "missingNamespace": "customer"
+  },
+  "r2a/intf_ns_impl": {
+    "key": "check_syntax",
+    "checkKind": "interface_method",
+    "missingNamespace": "namespaced"
+  },
+  "r2a/fs_undecl": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "r2a/fs_loop_comp": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "r2a/fs_read_undecl": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "r2a/fs_dref": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "r2a/cast_structdescr": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/conv_undecl_type": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "r2a/conv_dtel": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "r2a/dtel_matnr": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "r2a/dtel_sy": null,
+  "r2a/struct_with_dtel": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "r2a/tab_of_bapiret": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "r2a/line_of_missing": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "r2a/include_type_mara": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "r2a/tab_field_type": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "r2a/icon_const": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "r2a/demo_output": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/unit_assert": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/random_int": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/super_z": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "customer"
+  },
+  "r2a/super_local_later": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "r2a/call_method_obj_missing": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "r2a/read_table_key": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "r2a/sort_by_missing": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "r2a/table_expr_comp": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "r2a/method_param_type": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "r2a/method_param_ref": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "r2a/when_type": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/new_hash_missing_type": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "r2a/friends_missing": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "r2a/modify_db": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "customer"
+  },
+  "r2a/move_corr": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "r2a/cl_bcs": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/get_time": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/intf_const": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2a/ns_static": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "namespaced"
+  },
+  "r2a/dyn_assign": null,
+  "r2a/conv_alpha": null,
+  "r2a/type_pool_abap": null,
+  "r2b/cast_obj_sap": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "r2b/cast_obj_z": {
+    "key": "unknown_types",
+    "missingNamespace": "customer"
+  },
+  "r2b/cast_obj_local": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "r2b/new_ref_salv_hash": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "r2b/new_ref_z_hash": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "r2b/createobj_grid_z": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "r2b/createobj_local_before": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "r2b/value_ty_missing": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "r2b/value_hash_ref": null,
+  "r2b/new_ty": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "r2b/sel_into_list": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "r2b/sel_from_itab": null,
+  "r2b/read_with_key_src": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "r2b/loop_using_key": null,
+  "r2b/dref_comp": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "r2b/attr_chain_undecl": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "r2b/static_undecl_attr": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "r2b/include_type_local": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "r2b/include_structure": {
+    "key": "unknown_types",
+    "missingNamespace": "customer"
+  },
+  "r2b/type_ref_data_member": {
+    "key": "unknown_types"
+  },
+  "r2b/method_impl_class_missing": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "r2b/perform_missing": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "r2b/shift_target": {
+    "key": "check_syntax",
+    "checkKind": "undeclared"
+  },
+  "r2b/string_table_meth": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "r2b/types_strtab": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "r2b/data_tt_ref_ui2": {
+    "key": "unknown_types",
+    "missingNamespace": "namespaced"
+  },
+  "r2b/intf_ref_local_before": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "r2b/catch_local_before": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "r2b/catch_ns": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "namespaced"
+  },
+  "r2b/global_types_gty": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "r2b/mixedcase_tt": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "r2b/slis_layout": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "r2b/bapi_struct": {
+    "key": "unknown_types",
+    "missingNamespace": "sap"
+  },
+  "r2b/sap_ty_like": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "r2b/ls_like_tab": {
+    "key": "unknown_types"
+  },
+  "r2b/lv_like": {
+    "key": "unknown_types"
+  },
+  "r2b/tab_field_z": {
+    "key": "unknown_types",
+    "missingNamespace": "customer"
+  },
+  "r2b/tab_field_ns": {
+    "key": "unknown_types",
+    "missingNamespace": "namespaced"
+  },
+  "r2b/struct_field_local": {
+    "key": "unknown_types"
+  },
+  "gate3/call_on_missing_class": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "gate3/call_method_typo": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "gate3/static_call_bare_lcl": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "gate3/super_defined_after": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "gate3/ref_to_prefixed_variable": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
+  },
+  "gate3/super_base_parse_error": {
+    "key": "parser_error"
+  },
+  "gate3/super_base_super_missing": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  }
+}

@@ -36,8 +36,12 @@ import {
   SYNTAX_REPAIRS,
   SILENT_LOSSES,
   STRUCTURE_KINDS,
+  CHECK_KINDS,
+  MISSING_NAMESPACES,
   type TranspileReason,
   type StructureKind,
+  type CheckKind,
+  type MissingNamespace,
   type SyntaxRepairKind,
   type SilentLossKind,
 } from "../types/diagnostics";
@@ -145,6 +149,21 @@ export interface EventMap {
      */
     structure_kind?: StructureKind;
     structure_node?: string;
+    /**
+     * Only on `outcome: "syntax_error"` with `syntax_key: "check_syntax"` —
+     * whether the complaint is a missing class/table/type, something the
+     * program never declared, an interface method, or anything else (#56).
+     * An enum decided in src/workers/checkSyntaxKind.ts; nothing of the
+     * message travels.
+     */
+    check_kind?: CheckKind;
+    /**
+     * Only on `syntax_error` with `check_syntax` + `check_kind`
+     * `missing_object` / `interface_method`, or with `unknown_types` — the
+     * prefix class of the name that could not be resolved, never the name.
+     * `sap` means "none of the other three", not "SAP standard".
+     */
+    missing_namespace?: MissingNamespace;
     /**
      * On EVERY outcome — whether a statement the user wrote was parsed away in
      * silence, and this is the one parameter here that is not outcome-scoped.
@@ -322,6 +341,8 @@ const EVENT_PARAMS: { readonly [K in EventName]: Readonly<SpecsFor<K>> } = {
     syntax_repair: { kind: "enum", values: SYNTAX_REPAIRS },
     structure_kind: { kind: "enum", values: STRUCTURE_KINDS },
     structure_node: STRUCTURE_NODE,
+    check_kind: { kind: "enum", values: CHECK_KINDS },
+    missing_namespace: { kind: "enum", values: MISSING_NAMESPACES },
     silent_loss: { kind: "enum", values: SILENT_LOSSES },
   },
   validate_click: { line_count: COUNT },
@@ -411,6 +432,8 @@ const OUTCOME_ONLY_PARAMS: ReadonlyArray<
       "syntax_repair",
       "structure_kind",
       "structure_node",
+      "check_kind",
+      "missing_namespace",
     ],
   ],
 ];
@@ -454,6 +477,18 @@ function refine(name: EventName, clean: Record<string, string | number>): void {
   if (clean.syntax_key !== "structure") delete clean.structure_kind;
   if (clean.structure_kind !== "expected" && clean.structure_kind !== "unexpected") {
     delete clean.structure_node;
+  }
+  // The #56 pair, same shape: the key rule strips the kind only, and the
+  // namespace is kept only where the kind names an object or the key is
+  // unknown_types, whose kind is "a type is missing" by definition.
+  if (clean.syntax_key !== "check_syntax") delete clean.check_kind;
+  const namesObject =
+    clean.check_kind === "missing_object" || clean.check_kind === "interface_method";
+  if (
+    !(clean.syntax_key === "check_syntax" && namesObject) &&
+    clean.syntax_key !== "unknown_types"
+  ) {
+    delete clean.missing_namespace;
   }
   for (const [outcome, params] of OUTCOME_ONLY_PARAMS) {
     if (clean.outcome === outcome) continue;

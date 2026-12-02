@@ -79,6 +79,51 @@ export const STRUCTURE_KINDS = [
 export type StructureKind = (typeof STRUCTURE_KINDS)[number];
 
 /**
+ * What a `check_syntax` issue complains about, decided from a whole-sentence
+ * match on abaplint's message (src/workers/checkSyntaxKind.ts, #56):
+ *
+ *   - `missing_object`   a class, table or type this environment does not
+ *                        have (`Class cl_salv_table not found`)
+ *   - `undeclared`       a variable, attribute, method or FORM the program
+ *                        itself never declared
+ *   - `interface_method` `Method definition "intf~m" not found` — either the
+ *                        interface is missing or the method was not declared
+ *                        in it; the sentence is the same for both
+ *   - `other`            everything else, including type errors AND every
+ *                        sentence no template matches. A residue, not a verdict
+ */
+export const CHECK_KINDS = [
+  "missing_object",
+  "undeclared",
+  "interface_method",
+  "other",
+] as const;
+
+export type CheckKind = (typeof CHECK_KINDS)[number];
+
+/**
+ * Where the name of a missing object would come from, judged by prefix only
+ * (src/workers/checkSyntaxKind.ts). The name itself never travels.
+ *
+ *   - `namespaced` `/X/...` — SAP's own (`/UI2/`) and partners' alike
+ *   - `local`      a local-definition prefix (`LCL`, `LT_`, `TY_`, ...), so
+ *                  something the program defines later or forgot — or a
+ *                  prefixed VARIABLE (`lv_x`) written where a type belongs
+ *   - `customer`   `Z*` / `Y*`, which this environment can never carry
+ *   - `sap`        none of the above. NOT "SAP standard": hallucinated names,
+ *                  unprefixed local names and variables written where a type
+ *                  belongs all land here too
+ */
+export const MISSING_NAMESPACES = [
+  "local",
+  "namespaced",
+  "customer",
+  "sap",
+] as const;
+
+export type MissingNamespace = (typeof MISSING_NAMESPACES)[number];
+
+/**
  * Why a *syntax* failure happened, at the only granularity abaplint itself
  * offers for free: the rule key of the issue the user is looking at.
  *
@@ -158,6 +203,19 @@ export interface SyntaxDiagnostics {
    * structure check runs, so that too reads as `Expected ENDIF`.
    */
   structureNode?: string;
+  /**
+   * Which kind of `check_syntax` complaint the user was shown. Present only
+   * on `key === "check_syntax"`. An enum decided from the message; nothing of
+   * the message travels.
+   */
+  checkKind?: CheckKind;
+  /**
+   * The prefix class of the name that could not be resolved. Present only on
+   * `check_syntax` with `checkKind` `missing_object` or `interface_method`,
+   * and on `unknown_types` when the message is a recognised sentence. The
+   * name is read to compute this and then dropped.
+   */
+  missingNamespace?: MissingNamespace;
 }
 
 /**

@@ -359,6 +359,88 @@ describe("sanitizeParams", () => {
   });
 
   /**
+   * check_kind / missing_namespace (#56). Same layout as the structure pair:
+   * each baseline satisfies every rule, and each case below breaks exactly
+   * one, so removing any one rule from `refine` turns exactly its case red.
+   */
+  const checkOk = {
+    outcome: "syntax_error",
+    duration_ms: 30,
+    syntax_key: "check_syntax",
+    syntax_error_count: 1,
+    check_kind: "missing_object",
+    missing_namespace: "sap",
+  };
+  const unknownTypeOk = {
+    outcome: "syntax_error",
+    duration_ms: 30,
+    syntax_key: "unknown_types",
+    syntax_error_count: 1,
+    missing_namespace: "customer",
+  };
+
+  it("accepts check_kind / missing_namespace where they apply", () => {
+    expect(sanitizeUnchecked("run_result", checkOk)).toEqual(checkOk);
+    expect(sanitizeUnchecked("run_result", unknownTypeOk)).toEqual(unknownTypeOk);
+    expect(
+      sanitizeUnchecked("run_result", { ...checkOk, check_kind: "interface_method" }),
+    ).toMatchObject({ check_kind: "interface_method", missing_namespace: "sap" });
+  });
+
+  // Outcome rule.
+  it("drops check_kind / missing_namespace on every other outcome", () => {
+    for (const outcome of [
+      "success",
+      "transpile_error",
+      "runtime_error",
+      "timeout",
+      "stalled",
+      "cancelled",
+      "stopped",
+      "load_error",
+    ] satisfies RunOutcome[]) {
+      const clean = sanitizeUnchecked("run_result", { ...checkOk, outcome });
+      expect(clean).not.toHaveProperty("check_kind");
+      expect(clean).not.toHaveProperty("missing_namespace");
+      expect(sanitizeUnchecked("run_result", { ...unknownTypeOk, outcome })).not.toHaveProperty(
+        "missing_namespace",
+      );
+    }
+  });
+
+  // Key rule for check_kind.
+  it("drops check_kind unless the key is check_syntax", () => {
+    for (const syntax_key of ["parser_error", "structure", "unknown_types", undefined]) {
+      const clean = sanitizeUnchecked("run_result", { ...checkOk, syntax_key });
+      expect(clean).not.toHaveProperty("check_kind");
+      expect(clean).toMatchObject({ outcome: "syntax_error", syntax_error_count: 1 });
+    }
+  });
+
+  // Key + kind rule for missing_namespace.
+  it("keeps missing_namespace only on an object-naming kind or unknown_types", () => {
+    for (const check_kind of ["undeclared", "other", undefined, "bogus"]) {
+      expect(
+        sanitizeUnchecked("run_result", { ...checkOk, check_kind }),
+      ).not.toHaveProperty("missing_namespace");
+    }
+    for (const syntax_key of ["parser_error", "structure", undefined]) {
+      expect(
+        sanitizeUnchecked("run_result", { ...unknownTypeOk, syntax_key }),
+      ).not.toHaveProperty("missing_namespace");
+    }
+  });
+
+  it("sends only the declared enum values", () => {
+    expect(
+      sanitizeUnchecked("run_result", { ...checkOk, check_kind: "zsecret" }),
+    ).not.toHaveProperty("check_kind");
+    expect(
+      sanitizeUnchecked("run_result", { ...checkOk, missing_namespace: "zcl_x" }),
+    ).not.toHaveProperty("missing_namespace");
+  });
+
+  /**
    * The two sets of diagnostics are mutually exclusive by construction, so a
    * caller holding both is already confused. Whichever outcome it claims, only
    * that outcome's parameters survive — the strip runs in both directions.

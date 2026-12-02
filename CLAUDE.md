@@ -223,7 +223,7 @@ renaming a parameter:
 
 | Register as custom **dimension** (text) | Register as custom **metric** (number) |
 |---|---|
-| `outcome`, `sample_id`, `mode`, `to_mode`, `transpile_reason`, `transpile_node`, `syntax_key`, `syntax_statement`, `syntax_error_count`, `syntax_repair`, `silent_loss`, `structure_kind`, `structure_node` | `line_count`, `duration_ms`, `output_lines`, `lint_issues`, `pitfalls`, `url_length` |
+| `outcome`, `sample_id`, `mode`, `to_mode`, `transpile_reason`, `transpile_node`, `syntax_key`, `syntax_statement`, `syntax_error_count`, `syntax_repair`, `silent_loss`, `structure_kind`, `structure_node`, `check_kind`, `missing_namespace` | `line_count`, `duration_ms`, `output_lines`, `lint_issues`, `pitfalls`, `url_length` |
 
 `syntax_error_count` is registered as a **dimension**, not a metric, and that is
 deliberate rather than a mistake to fix: its values top out around 19, so the
@@ -500,8 +500,8 @@ broke" from "the whole program did".
 | `syntax_key` | Means | The work it implies |
 |---|---|---|
 | `parser_error` | abaplint does not recognise the syntax | support more syntax |
-| `check_syntax` | parsed, then the semantic pass rejected it — **anything** from a missing DB table to a type mismatch | **not decidable from this key alone** |
-| `unknown_types` | a type we do not have. **`STRING_TABLE` is one** | carry more standard artifacts |
+| `check_syntax` | parsed, then the semantic pass rejected it — **anything** from a missing DB table to a type mismatch | not decidable from this key alone — read `check_kind` / `missing_namespace` (section below) |
+| `unknown_types` | a type we do not have. **`STRING_TABLE` is one** — but also a variable written where a type belongs | carry more standard artifacts, once `missing_namespace` (section below) says which kind is missing |
 | `implement_methods` | structural, e.g. a `CLASS` with no implementation | genuinely the user's bug |
 | `structure` | the block structure did not match: `Expected <statement>` (a block never closed, a statement its block does not allow, or a `"` that commented out the closer) or `Unexpected <statement>` (a stray `ENDIF`, a `WHEN` outside `CASE`) | **not decidable yet** — the split is unmeasured (#72 option B) |
 
@@ -550,9 +550,9 @@ it carries missing lookups (`Database table or view "x" not found`,
 (`Into must be table typed`, `Field x does not exist in table row structure`)
 under one key. **A big `check_syntax` share therefore says nothing about
 whether the work is "carry more of the SAP standard" or "the user's code is
-wrong"** — those are the two answers it merges. Splitting it needs a second
-signal that does not exist yet (#56); until then, read `check_syntax` as
-"we do not know" rather than as evidence for either.
+wrong"** — those are the two answers it merges. `check_kind` and
+`missing_namespace` (below, #56) are the second signal that splits it; the key
+alone still says nothing, so read it through them.
 
 Two traps, both the same shape as the `transpile_*` ones: filter by
 `outcome = syntax_error` and not just `event_name`, or `(not set)` dominates
@@ -608,6 +608,67 @@ it.
 
 The usual traps apply: filter by `outcome = syntax_error` **and**
 `syntax_key = structure`, or `(not set)` dominates.
+
+### `check_kind` / `missing_namespace`: missing from here, or wrong in the program
+
+`check_syntax` was the largest `syntax_key` (637 of ~1,600 `syntax_error`
+over 2026-11-18..12-01) and merged "a class/table/type we do not carry" with
+"the user's code is wrong" (#56). `run_result` now carries, both produced by
+`src/workers/checkSyntaxKind.ts` from `errors[0]`:
+
+- `check_kind`, on `syntax_key = check_syntax` only: `missing_object` (a
+  class, table or type this environment lacks), `undeclared` (a variable,
+  attribute, method or FORM the program never declared), `interface_method`
+  (`Method definition "intf~m" not found` — interface missing or method not
+  declared; one sentence for both), `other` (type errors **and** every
+  sentence no template matches).
+- `missing_namespace`, on `check_syntax` with `missing_object` /
+  `interface_method`, and on `unknown_types`: the prefix class of the missing
+  name — `namespaced` (`/X/`, SAP's own `/UI2/` included), `local` (a prefix
+  guess: `LCL`/`LIF`/... alone or with `_`, `LT_`, `TY_`, ...), `customer`
+  (`Z`/`Y`), `sap` (none of those).
+
+Privacy: there is no closed set of DDIC or class names to test against, so
+the name never travels at all — it is matched out of a known sentence, reduced
+to the prefix class, and dropped. Only the two enums leave.
+
+The rule is **no wrong bucket, not full coverage**: abaplint builds these
+sentences at hundreds of call sites; templates were taken from ~300 probed
+programs (`src/workers/fixtures/checkSyntaxShapes.sources.json`), and a
+sentence none of them knows becomes `other` / no namespace — residue, like
+`transpile_reason`'s `other`. Sentences that cannot tell a missing class from
+the user's mistake are `other` on purpose, and they are common — so a large
+`other` is not "type errors":
+
+- a slot that holds no object name (`NEW #( )`'s `#`, `lcl=>ty_b`, `me`);
+- `CREATE OBJECT lo` on `TYPE REF TO <missing class>` (`Target type unknown, lo`);
+- a method call on a reference to a missing class, which abaplint reports
+  exactly like a misspelt method (`Method "run" not found, methodCallChain`,
+  `... MethodSource`). The fixture test pins reviewed verdicts by hand and
+snapshots the rest; a core bump that rewords a sentence shows up there.
+
+**Read `sap` as "none of the other three", never as "SAP standard".** Known
+limits, each pinned in the fixture:
+
+1. Hallucinated names (`cl_abap_json_helper`) are `sap`; nothing here knows
+   which SAP classes exist. So are unprefixed local names used before their
+   definition (`CLASS child DEFINITION INHERITING FROM base` above `base`).
+2. A **variable** written where a class or type belongs — `app=>run( )` for
+   `->`, `TYPE count` for `LIKE`, `FROM itab` without `@`, a missing
+   `REF TO` — produces the same sentence as a missing object, so it is
+   `missing_object` / `unknown_types` — `sap` when unprefixed, `local` when
+   it has a variable prefix (`lv_`, `lt_`, `go_`). Separating
+   it needs a declared-variable check in the worker (not done; decide from the
+   `sap` share first).
+3. Type-group constants open-abap lacks (`icon_okay`, `cntl_true`) are
+   `undeclared`.
+4. A missing **function module** is not here at all: open-abap reports no
+   error for `CALL FUNCTION 'NOPE'`.
+5. On `unknown_types`, `(not set)` mixes unrecognised sentences with the
+   user's own errors (`LO_OBJ not found in scope`).
+
+Filter by `outcome = syntax_error` **and** `syntax_key`, as for the other
+syntax parameters.
 
 ### `syntax_repair` says what to change, and it is the only one that does
 
@@ -1044,8 +1105,8 @@ GA4 treat a fragment change as a page view.
   artifacts we do not carry — `STRING_TABLE`, a DDIC table, a `CL_*` class —
   because open-abap-core holds a fraction of the SAP standard. Downport rules
   address none of it. How much of the 32% is that missing-artifact half rather
-  than ordinary type errors is **not yet known**: abaplint files both under
-  `check_syntax` (see #56).
+  than ordinary type errors is what `check_kind` / `missing_namespace` measure
+  (see the Analytics section; abaplint files both under `check_syntax`).
 - **`src/index.css` is a bare `@import "tailwindcss"` with no `source(none)`, so Tailwind v4
   automatically detects sources — it scans the project's non-ignored files rather than the files
   the build imports** (`.gitignore`d paths, `node_modules`, CSS, binaries and common lockfiles are
