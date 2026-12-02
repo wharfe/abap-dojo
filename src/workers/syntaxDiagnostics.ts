@@ -28,6 +28,7 @@
  */
 import { ArtifactsRules, Statements } from "@abaplint/core";
 import type { StructureKind, SyntaxDiagnostics } from "../types/diagnostics";
+import { classifyCheckSyntax, unknownTypeNamespace } from "./checkSyntaxKind";
 
 /**
  * Keys abaplint attaches to issues it builds outside its rule classes. There
@@ -204,8 +205,8 @@ export function classifySyntaxError(
     // `parser_error` only. The other keys interpolate different things into
     // that trailing slot — `unknown_types` puts a type name there, and
     // `check_syntax` a table or class name — none of which is drawn from a set
-    // abaplint enumerates. Widening this to them is #56's problem, not a
-    // one-line change here.
+    // abaplint enumerates, so those names never travel: checkKindOf() below
+    // reduces them to enums instead (#56).
     statement: key === "parser_error" ? knownKeyword(firstMessage) : undefined,
     // `structure` only, the issue the user is shown. The node is the closing
     // statement abaplint expected next or the statement it did not expect —
@@ -213,7 +214,25 @@ export function classifySyntaxError(
     // reports ENDMETHOD), and a broken closing statement such as `ENDFI.` is
     // dropped as a parser_error first and reads the same as a missing one.
     ...(key === "structure" ? classifyStructure(firstMessage) : {}),
+    ...checkKindOf(key, firstMessage),
   };
+}
+
+/**
+ * `check_syntax` gets a kind (and a namespace when the kind names an object);
+ * `unknown_types` gets a namespace alone, because its kind is already "a type
+ * is missing". Keys are omitted rather than set to undefined.
+ */
+function checkKindOf(
+  key: string | undefined,
+  message: string,
+): Pick<SyntaxDiagnostics, "checkKind" | "missingNamespace"> {
+  if (key === "check_syntax") return classifyCheckSyntax(message);
+  if (key === "unknown_types") {
+    const missingNamespace = unknownTypeNamespace(message);
+    return missingNamespace === undefined ? {} : { missingNamespace };
+  }
+  return {};
 }
 
 /**
