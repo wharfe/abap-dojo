@@ -12,7 +12,10 @@ concurrency:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: when latest moved to 26.04, Playwright 1.59
+    # refused to install browsers there and every PR failed before e2e ran.
+    # Move this together with a Playwright bump that supports the newer image.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
 
