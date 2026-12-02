@@ -895,6 +895,51 @@ describe("App — the worker's follow-up message (#67/#75)", () => {
       trackMock.mockReset();
     }
   });
+
+  it("hands check_kind / missing_namespace to gtag on a check_syntax error (#56)", async () => {
+    const actual = await vi.importActual<typeof import("./utils/analytics")>(
+      "./utils/analytics",
+    );
+    trackMock.mockImplementation(actual.track);
+    const gtag = vi.fn();
+    window.gtag = gtag;
+    try {
+      const { worker, requestId } = startRun();
+      act(() => {
+        worker.onmessage?.({
+          data: {
+            type: "transpile-error",
+            kind: "syntax",
+            message: "Class cl_salv_table not found",
+            line: 1,
+            syntaxDiagnostics: {
+              key: "check_syntax",
+              errorCount: 1,
+              checkKind: "missing_object",
+              missingNamespace: "sap",
+            },
+            requestId,
+          },
+        } as MessageEvent);
+      });
+      deliverFollowUp(worker, { type: "syntax-hint", requestId });
+
+      const sent = gtag.mock.calls.filter(([, name]) => name === "run_result");
+      expect(sent).toHaveLength(1);
+      expect(sent[0][2]).toMatchObject({
+        outcome: "syntax_error",
+        syntax_key: "check_syntax",
+        syntax_error_count: 1,
+        check_kind: "missing_object",
+        missing_namespace: "sap",
+      });
+      // The message the user reads never travels.
+      expect(JSON.stringify(sent[0][2])).not.toContain("cl_salv_table");
+    } finally {
+      delete window.gtag;
+      trackMock.mockReset();
+    }
+  });
 });
 
 // The worker boots at the first idle moment. A Run or Validate pressed before

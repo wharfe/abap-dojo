@@ -341,6 +341,8 @@ function App() {
         syntax_statement: syntaxDiagnostics?.statement,
         structure_kind: syntaxDiagnostics?.structureKind,
         structure_node: syntaxDiagnostics?.structureNode,
+        check_kind: syntaxDiagnostics?.checkKind,
+        missing_namespace: syntaxDiagnostics?.missingNamespace,
       };
       // Wait for the follow-up so the run is measured once, with whatever the
       // searches found on it — but only for a run whose verdict the user is
