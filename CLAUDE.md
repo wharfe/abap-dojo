@@ -223,7 +223,7 @@ renaming a parameter:
 
 | Register as custom **dimension** (text) | Register as custom **metric** (number) |
 |---|---|
-| `outcome`, `sample_id`, `mode`, `to_mode`, `transpile_reason`, `transpile_node`, `syntax_key`, `syntax_statement`, `syntax_error_count`, `syntax_repair`, `silent_loss`, `structure_kind`, `structure_node` | `line_count`, `duration_ms`, `output_lines`, `lint_issues`, `pitfalls`, `url_length` |
+| `outcome`, `sample_id`, `mode`, `to_mode`, `transpile_reason`, `transpile_node`, `syntax_key`, `syntax_statement`, `syntax_error_count`, `syntax_repair`, `silent_loss`, `structure_kind`, `structure_node`, `check_kind`, `missing_namespace` | `line_count`, `duration_ms`, `output_lines`, `lint_issues`, `pitfalls`, `url_length` |
 
 `syntax_error_count` is registered as a **dimension**, not a metric, and that is
 deliberate rather than a mistake to fix: its values top out around 19, so the
@@ -608,6 +608,58 @@ it.
 
 The usual traps apply: filter by `outcome = syntax_error` **and**
 `syntax_key = structure`, or `(not set)` dominates.
+
+### `check_kind` / `missing_namespace`: missing from here, or wrong in the program
+
+`check_syntax` was the largest `syntax_key` (637 of ~1,600 `syntax_error`
+over 2026-11-18..12-01) and merged "a class/table/type we do not carry" with
+"the user's code is wrong" (#56). `run_result` now carries, both produced by
+`src/workers/checkSyntaxKind.ts` from `errors[0]`:
+
+- `check_kind`, on `syntax_key = check_syntax` only: `missing_object` (a
+  class, table or type this environment lacks), `undeclared` (a variable,
+  attribute, method or FORM the program never declared), `interface_method`
+  (`Method definition "intf~m" not found` — interface missing or method not
+  declared; one sentence for both), `other` (type errors **and** every
+  sentence no template matches).
+- `missing_namespace`, on `check_syntax` with `missing_object` /
+  `interface_method`, and on `unknown_types`: the prefix class of the missing
+  name — `namespaced` (`/X/`, SAP's own `/UI2/` included), `local` (`LCL_`,
+  `LT_`, `TY_`, ...), `customer` (`Z`/`Y`), `sap` (none of those).
+
+Privacy: there is no closed set of DDIC or class names to test against, so
+the name never travels at all — it is matched out of a known sentence, reduced
+to the prefix class, and dropped. Only the two enums leave.
+
+The rule is **no wrong bucket, not full coverage**: abaplint builds these
+sentences at hundreds of call sites; templates were taken from ~300 probed
+programs (`src/workers/fixtures/checkSyntaxShapes.sources.json`), and a
+sentence none of them knows becomes `other` / no namespace — residue, like
+`transpile_reason`'s `other`. A slot that holds no object name (`NEW #( )`'s
+`#`, `lcl=>ty_b`, `me`) is `other` too, because the cause may be any
+unresolvable target type. The fixture test pins reviewed verdicts by hand and
+snapshots the rest; a core bump that rewords a sentence shows up there.
+
+**Read `sap` as "none of the other three", never as "SAP standard".** Known
+limits, each pinned in the fixture:
+
+1. Hallucinated names (`cl_abap_string_utilities`) are `sap`; nothing here
+   knows which SAP classes exist.
+2. A **variable** written where a class or type belongs — `app=>run( )` for
+   `->`, `TYPE count` for `LIKE`, `FROM itab` without `@`, a missing
+   `REF TO` — produces the same sentence as a missing object, so it is
+   `missing_object` / `unknown_types`, and `sap` when unprefixed. Separating
+   it needs a declared-variable check in the worker (not done; decide from the
+   `sap` share first).
+3. Type-group constants open-abap lacks (`icon_okay`, `cntl_true`) are
+   `undeclared`.
+4. A missing **function module** is not here at all: open-abap reports no
+   error for `CALL FUNCTION 'NOPE'`.
+5. On `unknown_types`, `(not set)` mixes unrecognised sentences with the
+   user's own errors (`LO_OBJ not found in scope`).
+
+Filter by `outcome = syntax_error` **and** `syntax_key`, as for the other
+syntax parameters.
 
 ### `syntax_repair` says what to change, and it is the only one that does
 
