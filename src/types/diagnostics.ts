@@ -106,8 +106,9 @@ export type CheckKind = (typeof CHECK_KINDS)[number];
  * (src/workers/checkSyntaxKind.ts). The name itself never travels.
  *
  *   - `namespaced` `/X/...` — SAP's own (`/UI2/`) and partners' alike
- *   - `local`      a local-definition prefix (`LCL_`, `LT_`, `TY_`, ...), so
- *                  most likely something the program defines later or forgot
+ *   - `local`      a local-definition prefix (`LCL`, `LT_`, `TY_`, ...), so
+ *                  something the program defines later or forgot — or a
+ *                  prefixed VARIABLE (`lv_x`) written where a type belongs
  *   - `customer`   `Z*` / `Y*`, which this environment can never carry
  *   - `sap`        none of the above. NOT "SAP standard": hallucinated names,
  *                  unprefixed local names and variables written where a type

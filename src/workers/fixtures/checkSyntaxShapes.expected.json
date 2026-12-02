@@ -50,7 +50,7 @@
   },
   "adv/static_typo": {
     "key": "check_syntax",
-    "checkKind": "undeclared"
+    "checkKind": "other"
   },
   "adv/tgt_like_missing": {
     "key": "check_syntax",
@@ -179,11 +179,11 @@
   },
   "adv/ms_instance_missing": {
     "key": "check_syntax",
-    "checkKind": "undeclared"
+    "checkKind": "other"
   },
   "adv/ms_static_missing": {
     "key": "check_syntax",
-    "checkKind": "undeclared"
+    "checkKind": "other"
   },
   "adv/dref_comp": {
     "key": "check_syntax",
@@ -225,7 +225,7 @@
   "adv/when_type_local_typo": {
     "key": "check_syntax",
     "checkKind": "missing_object",
-    "missingNamespace": "sap"
+    "missingNamespace": "local"
   },
   "adv2/hash_like_missing": {
     "key": "check_syntax",
@@ -458,7 +458,7 @@
   "g1/intf_missing_m": {
     "key": "check_syntax",
     "checkKind": "interface_method",
-    "missingNamespace": "sap"
+    "missingNamespace": "local"
   },
   "g1/intf_z": {
     "key": "check_syntax",
@@ -476,11 +476,11 @@
   },
   "g1/method_on_obj_attr": {
     "key": "check_syntax",
-    "checkKind": "undeclared"
+    "checkKind": "other"
   },
   "g1/static_method_lcl_missing": {
     "key": "check_syntax",
-    "checkKind": "undeclared"
+    "checkKind": "other"
   },
   "g1/attr_on_class": {
     "key": "check_syntax",
@@ -688,7 +688,7 @@
   },
   "p56/undecl_method": {
     "key": "check_syntax",
-    "checkKind": "undeclared"
+    "checkKind": "other"
   },
   "p56/undecl_method_impl": {
     "key": "check_syntax",
@@ -820,7 +820,7 @@
   },
   "r2a/chain_local_missing": {
     "key": "check_syntax",
-    "checkKind": "undeclared"
+    "checkKind": "other"
   },
   "r2a/static_attr_missing": {
     "key": "check_syntax",
@@ -828,7 +828,7 @@
   },
   "r2a/static_method_missing": {
     "key": "check_syntax",
-    "checkKind": "undeclared"
+    "checkKind": "other"
   },
   "r2a/inst_me_attr": {
     "key": "check_syntax",
@@ -1000,7 +1000,7 @@
   },
   "r2a/call_method_obj_missing": {
     "key": "check_syntax",
-    "checkKind": "undeclared"
+    "checkKind": "other"
   },
   "r2a/read_table_key": {
     "key": "check_syntax",
@@ -1215,5 +1215,27 @@
   },
   "r2b/struct_field_local": {
     "key": "unknown_types"
+  },
+  "gate3/call_on_missing_class": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "gate3/call_method_typo": {
+    "key": "check_syntax",
+    "checkKind": "other"
+  },
+  "gate3/static_call_bare_lcl": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "local"
+  },
+  "gate3/super_defined_after": {
+    "key": "check_syntax",
+    "checkKind": "missing_object",
+    "missingNamespace": "sap"
+  },
+  "gate3/ref_to_prefixed_variable": {
+    "key": "unknown_types",
+    "missingNamespace": "local"
   }
 }

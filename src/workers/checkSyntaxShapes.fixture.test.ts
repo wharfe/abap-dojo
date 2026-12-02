@@ -10,9 +10,9 @@ import sources from "./fixtures/checkSyntaxShapes.sources.json";
 /**
  * What `check_kind` / `missing_namespace` report for real programs (#56).
  *
- * The 296 programs are the probes written while designing the classifier
+ * The 301 programs are the probes written while designing the classifier
  * (2026-12-02): LLM-typical mistakes, plus adversarial shapes found in three
- * rounds of plan review. The classifier matches abaplint's sentences, so the
+ * rounds of plan review and the code review (`gate3/`). The classifier matches abaplint's sentences, so the
  * thing most likely to move under us is abaplint's wording on a core bump —
  * and that must show up here as a diff, not as counts quietly sliding into
  * `other`. Two layers:
@@ -69,7 +69,6 @@ const PINNED: Record<string, Verdict> = {
   "p56/intf_classrun": { key: CS, checkKind: "interface_method", missingNamespace: "sap" },
   "p56/undecl_var": { key: CS, checkKind: "undeclared" },
   "p56/undecl_attr": { key: CS, checkKind: "undeclared" },
-  "p56/undecl_method": { key: CS, checkKind: "undeclared" },
   "p56/undecl_method_impl": { key: CS, checkKind: "undeclared" },
   "p56/field_not_in_struct": { key: CS, checkKind: "undeclared" },
   "p56/sort_unstruct": { key: CS, checkKind: "other" },
@@ -81,6 +80,9 @@ const PINNED: Record<string, Verdict> = {
   "p56/fm_z": null,
   "p56/concat_int": null,
   "g2/lcl_before_def": { key: CS, checkKind: "missing_object", missingNamespace: "local" },
+  "g2/lcl_before_def_static": { key: CS, checkKind: "missing_object", missingNamespace: "local" },
+  "g2/lcl_typeref_before": { key: UT, missingNamespace: "local" },
+  "gate3/static_call_bare_lcl": { key: CS, checkKind: "missing_object", missingNamespace: "local" },
   "g3/select_itab": { key: CS, checkKind: "missing_object", missingNamespace: "local" },
   "g3/ui2_json": { key: CS, checkKind: "missing_object", missingNamespace: "namespaced" },
   "g2/cx_static": { key: CS, checkKind: "missing_object", missingNamespace: "sap" },
@@ -101,11 +103,21 @@ const PINNED: Record<string, Verdict> = {
   "adv/tgt_like_missing": { key: CS, checkKind: "other" },
   "adv5/new_cls_comp_typo": { key: CS, checkKind: "other" },
   "adv/arrow_me": { key: CS, checkKind: "other" },
+  "r2b/new_ref_z_hash": { key: CS, checkKind: "other" },
+  // A call on a reference to a missing class and a misspelt method give the
+  // same first sentence, so neither may count as undeclared.
+  "gate3/call_on_missing_class": { key: CS, checkKind: "other" },
+  "gate3/call_method_typo": { key: CS, checkKind: "other" },
+  "p56/undecl_method": { key: CS, checkKind: "other" },
   // KNOWN LIMIT: a variable where a class or type belongs reads as a
   // missing object — `sap` when it has no local prefix.
   "adv/arrow_inst_unpref": { key: CS, checkKind: "missing_object", missingNamespace: "sap" },
   "adv/sel_itab_unpref": { key: CS, checkKind: "missing_object", missingNamespace: "sap" },
   "adv/type_var_unpref": { key: UT, missingNamespace: "sap" },
+  // KNOWN LIMIT: the same with a prefixed variable is `local`.
+  "gate3/ref_to_prefixed_variable": { key: UT, missingNamespace: "local" },
+  // KNOWN LIMIT: an unprefixed local superclass defined after its child.
+  "gate3/super_defined_after": { key: CS, checkKind: "missing_object", missingNamespace: "sap" },
   // KNOWN LIMIT: a type-group constant open-abap lacks reads as undeclared.
   "adv/icon": { key: CS, checkKind: "undeclared" },
 };

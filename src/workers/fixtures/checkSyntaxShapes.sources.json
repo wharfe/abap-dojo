@@ -294,5 +294,10 @@
   "r2b/lv_like": "REPORT ztest.\nDATA lv LIKE lv_other.\n",
   "r2b/tab_field_z": "REPORT ztest.\nDATA lv TYPE zcustomer-name.\n",
   "r2b/tab_field_ns": "REPORT ztest.\nDATA lv TYPE /abc/tab-name.\n",
-  "r2b/struct_field_local": "REPORT ztest.\nTYPES: BEGIN OF ty, a TYPE i, END OF ty.\nDATA lv TYPE ty-b.\n"
+  "r2b/struct_field_local": "REPORT ztest.\nTYPES: BEGIN OF ty, a TYPE i, END OF ty.\nDATA lv TYPE ty-b.\n",
+  "gate3/call_on_missing_class": "REPORT ztest.\nDATA lo TYPE REF TO zcl_util.\nlo->run( ).\n",
+  "gate3/call_method_typo": "REPORT ztest.\nCLASS lcl DEFINITION.\n  PUBLIC SECTION.\n    METHODS run.\nENDCLASS.\nCLASS lcl IMPLEMENTATION.\n  METHOD run.\n  ENDMETHOD.\nENDCLASS.\nSTART-OF-SELECTION.\n  DATA(lo) = NEW lcl( ).\n  lo->rnu( ).\n",
+  "gate3/static_call_bare_lcl": "REPORT ztest.\nlcl=>run( ).\n",
+  "gate3/super_defined_after": "REPORT ztest.\nCLASS child DEFINITION INHERITING FROM base.\n  PUBLIC SECTION.\nENDCLASS.\nCLASS child IMPLEMENTATION.\nENDCLASS.\nCLASS base DEFINITION.\n  PUBLIC SECTION.\nENDCLASS.\nCLASS base IMPLEMENTATION.\nENDCLASS.\n",
+  "gate3/ref_to_prefixed_variable": "REPORT ztest.\nDATA lv_x TYPE i.\nDATA lo TYPE REF TO lv_x.\n"
 }

@@ -55,7 +55,6 @@ describe("classifyCheckSyntax: interface_method", () => {
 describe("classifyCheckSyntax: undeclared", () => {
   it.each([
     '"lv_x" not found, findTop',
-    'Method "missing" not found, methodCallChain',
     'Method definition "other" not found',
     'Component "b" not found in structure',
     'Attribute "mv_x" not found',
@@ -67,7 +66,6 @@ describe("classifyCheckSyntax: undeclared", () => {
     'FORM definition "do_it" not found',
     'Attribute or constant "mx" not found in "lcl"',
     'Class definition for "lcl" not found',
-    'Method or attribute "b" not found, MethodSource',
     'Component "b" not found in data reference structure',
   ])("%s", (message) => {
     expect(classifyCheckSyntax(message)).toEqual({ checkKind: "undeclared" });
@@ -90,6 +88,11 @@ describe("classifyCheckSyntax: other", () => {
     "Unknown class me",
     // Its name is a variable, so it is not a template at all.
     "Target type unknown, lo_grid",
+    // A method the receiver lacks — but the receiver's class may be the
+    // thing that is missing (`TYPE REF TO zcl_util` + `lo->run( )` gives this
+    // sentence first). The sentence cannot tell, so it is not `undeclared`.
+    'Method "missing" not found, methodCallChain',
+    'Method or attribute "b" not found, MethodSource',
   ])("%j", (message) => {
     expect(classifyCheckSyntax(message)).toEqual({ checkKind: "other" });
   });
@@ -126,6 +129,7 @@ describe("unknownTypeNamespace", () => {
   it.each([
     'Variable "X" contains unknown: LO_OBJ not found in scope',
     'Variable "X" contains unknown: something else',
+    'Variable "X" contains unknown: REF, unable to resolve me',
     "",
   ])("unmatched %j -> undefined", (message) => {
     expect(unknownTypeNamespace(message)).toBeUndefined();
@@ -146,15 +150,20 @@ describe("namespaceOf", () => {
     ["TT_ROWS", "local"],
     ["TTY_ROWS", "local"],
     ["GTY_T_DATA", "local"],
+    ["lcl", "local"],
+    ["LIF", "local"],
+    ["lcl2", "local"],
+    ["ltc", "local"],
     ["cl_salv_table", "sap"],
     ["MARA", "sap"],
     ["STRING_TABLE", "sap"],
     ["LIKP", "sap"],
+    ["LCLASS", "sap"],
   ])("%s -> %s", (name, namespace) => {
     expect(namespaceOf(name)).toBe(namespace);
   });
 
-  it.each(["#", "a b", "1abc", ""])("%j -> undefined", (name) => {
+  it.each(["#", "a b", "1abc", "", "me", "ME"])("%j -> undefined", (name) => {
     expect(namespaceOf(name)).toBeUndefined();
   });
 });

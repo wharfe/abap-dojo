@@ -37,13 +37,21 @@ import type { CheckKind, MissingNamespace } from "../types/diagnostics";
 const IDENTIFIER = /^(?:\/[A-Za-z0-9_]+\/)?[A-Za-z][A-Za-z0-9_]*$/;
 
 const NAMESPACED = /^\/[^/]+\//;
+// Class/interface prefixes are local on their own too (`lcl`, `lif2`), since
+// a bare `lcl` is the commonest local class name; the rest need the `_`.
+// Several of these are VARIABLE prefixes (LV_, LO_, GT_, ...): a prefixed
+// variable written where a type or table belongs also lands in `local`.
 const LOCAL_PREFIX =
-  /^(?:LCL|LIF|LCX|LTC|LTD|LTY|LTT|LT|LS|LV|LO|GTY|GTT|GT|GS|GV|GO|TTY|TY|TT)_/i;
+  /^(?:(?:LCL|LIF|LCX|LTC|LTD)(?:_|\d|$)|(?:LTY|LTT|LT|LS|LV|LO|GTY|GTT|GT|GS|GV|GO|TTY|TY|TT)_)/i;
 const CUSTOMER = /^[ZY]/i;
 
-/** The prefix class of an object name, or undefined if it is not one. */
+/**
+ * The prefix class of an object name, or undefined if it is not one. `me` is
+ * an identifier but never an object name: a sentence naming it means `me`
+ * was used where a class belongs, not that anything is missing.
+ */
 export function namespaceOf(name: string): MissingNamespace | undefined {
-  if (!IDENTIFIER.test(name)) return undefined;
+  if (!IDENTIFIER.test(name) || name.toUpperCase() === "ME") return undefined;
   if (NAMESPACED.test(name)) return "namespaced";
   if (LOCAL_PREFIX.test(name)) return "local";
   if (CUSTOMER.test(name)) return "customer";
@@ -63,17 +71,19 @@ const MISSING_OBJECT: readonly RegExp[] = [
 
 const INTERFACE_METHOD = /^Method definition "([^"~]*)~[^"]*" not found$/;
 
+// Not here, on purpose: `Method "x" not found, methodCallChain` and
+// `Method or attribute "x" not found, MethodSource`. They are what a call on a
+// reference to a MISSING class produces first (`TYPE REF TO zcl_util` then
+// `lo->run( )`), as well as a misspelt method, so they stay `other`.
 const UNDECLARED: readonly RegExp[] = [
   /^Method definition "[^"]*" not found$/,
   /^"[^"]*" not found, (?:findTop|Target|FSTarget|SourceFieldSymbol|Unassign)$/,
-  /^Method "[^"]*" not found, methodCallChain$/,
   /^Component "[^"]*" not found in structure$/,
   /^Attribute "[^"]*" not found$/,
   /^Attribute or constant "[^"]*" not found in "[^"]*"$/,
   /^\S+ not found in scope$/,
   /^FORM definition "[^"]*" not found$/,
   /^Class definition for "[^"]*" not found$/,
-  /^Method or attribute "[^"]*" not found, MethodSource$/,
   /^Component "[^"]*" not found in data reference structure$/,
 ];
 
@@ -85,10 +95,10 @@ export function classifyCheckSyntax(message: string): {
   for (const template of MISSING_OBJECT) {
     const name = template.exec(message)?.[1];
     if (name === undefined) continue;
-    // A slot that holds no object name (`#`, `lcl=>ty_b`) or `me` means the
+    // A slot that holds no object name (`#`, `lcl=>ty_b`, `me`) means the
     // target type failed to resolve for some reason we cannot see; counting
     // it as a missing object would be a wrong bucket, not a residue.
-    const namespace = name.toUpperCase() === "ME" ? undefined : namespaceOf(name);
+    const namespace = namespaceOf(name);
     if (namespace === undefined) return { checkKind: "other" };
     return { checkKind: "missing_object", missingNamespace: namespace };
   }
