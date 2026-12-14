@@ -61,7 +61,9 @@ export function AppFooter() {
           </a>
         ))}
       </nav>
-      <p className="mb-1.5">
+      {/* Hidden on narrow screens: the app is h-screen, so every footer line is
+          taken from the editor, which has almost no height left at 375px. */}
+      <p className="hidden md:block mb-1.5">
         Teaching or training with ABAP Dojo?{" "}
         <a
           href={TRAINING_CONTACT_URL}
