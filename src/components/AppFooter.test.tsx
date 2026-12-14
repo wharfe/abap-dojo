@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { AppFooter } from "./AppFooter";
+import { TRAINING_CONTACT_URL } from "../utils/trainingContact";
 
 function footerLinks(): HTMLAnchorElement[] {
   render(<AppFooter />);
@@ -24,7 +25,7 @@ function servedPageUrls(): string[] {
 describe("AppFooter", () => {
   it("renders site name and attribution", () => {
     render(<AppFooter />);
-    expect(screen.getByText(/ABAP Dojo/)).toBeTruthy();
+    expect(screen.getByText(/© 2026 ABAP Dojo/)).toBeTruthy();
     expect(screen.getByText(/abaplint/)).toBeTruthy();
   });
 
@@ -43,6 +44,14 @@ describe("AppFooter", () => {
     const ghLink = screen.getByRole("link", { name: "GitHub" });
     expect(ghLink.getAttribute("href")).toContain("github.com");
     expect(ghLink.getAttribute("target")).toBe("_blank");
+  });
+
+  it("invites people who teach with ABAP Dojo to get in touch", () => {
+    render(<AppFooter />);
+    const link = screen.getByRole("link", { name: /tell us what is missing/i });
+    expect(link.getAttribute("href")).toBe(TRAINING_CONTACT_URL);
+    expect(link.getAttribute("target")).toBe("_blank");
+    expect(link.getAttribute("rel")).toContain("noreferrer");
   });
 
   // Cloudflare Pages 308-redirects /x.html to /x, so a .html href sends every
